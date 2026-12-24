@@ -39,6 +39,12 @@ export default function Home() {
       <Shot name="hub" size={[1200, 750]} alt="Dmon Hub in the Void theme" frame="Dmon Hub" /></div>
     </Section>
 
+    <Section tone="w"><div className="feature-row">
+      <div><h2>Unplug.<br />Use less battery.</h2><p>Pull out the charger and Dmon switches to power saver by itself. Then it cuts what the desktop spends:</p>
+        <ul className="ticks"><li>The laptop screen drops to its lowest smooth refresh rate</li><li>Animations, blur and shadows turn off</li><li>Brightness is capped at 45%</li><li>Background checks run less often</li></ul><p>Plug in again, and it all comes back.</p></div>
+      <Shot name="battery" alt="Battery popup with charge, power draw, health and charge cycles" frame="Battery" /></div>
+    </Section>
+
     <Section tone="c"><h2 className="huge">Small tools.<br />Fewer detours.</h2>
       <div className="bento">
         <article className="b1"><Shot name="focus" alt="Focus mode with a 25 minute timer" /><h3>Focus mode</h3><p>Quiet notifications, a timer and the sites you want blocked.</p></article>

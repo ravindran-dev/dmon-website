@@ -9,6 +9,7 @@ Checked on 2026-12-24 against Dmon `68e3ffa` and the ISO built from `f5ae489` (2
 | Themes: 10 in the ISO, 12 in source | `branding/themes` | released / experimental | 12, picker marked as source |
 | Files, Camera, Clock, Gaming Hub, Jarvis | absent at `f5ae489`; `apps/`, `files/`, `core/gaming-engine` | experimental | In current source |
 | Tools, Shield, Focus, recorder, restore points | `docs/dmon-tools.md`, `docs/shield-focus-textgrab.md` | experimental | In current source, limits stated |
+| Power saver lowers refresh rate, effects and brightness, and starts when unplugged | `rust/dmon-daemon/src/powermode.rs` | experimental; battery life not measured, so no figure is given | Home page, features |
 | Installs on physical hardware | `linux/docs/known-issues.md` | unverified | "Not tested yet" |
 | Dual boot | simulated Windows disk image only | experimental | "Limited" |
 | Secure Boot | `linux/docs/requirements.md` | not-supported | Stated |

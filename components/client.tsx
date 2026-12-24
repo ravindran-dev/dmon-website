@@ -102,3 +102,38 @@ export function PayPanel({ id, name, options }: { id: string; name: string; opti
     </div>
   </div>;
 }
+
+type Mail = { name: string; email: string; topic: string; message: string };
+/** Sends a message to the developer without leaving the site. The text stays in the form if sending fails. */
+export function ContactForm({ action, email }: { action: string; email: string }) {
+  const [v, setV] = useState<Mail>({ name: "", email: "", topic: "Question", message: "" }); const [trap, setTrap] = useState("");
+  const [errs, setErrs] = useState<Partial<Mail>>({}); const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle"); const done = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (state === "sent" || state === "failed") done.current?.focus(); }, [state]);
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault(); if (state === "sending") return;
+    const bad: Partial<Mail> = {};
+    if (!v.name.trim()) bad.name = "Enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) bad.email = "Enter an email address, so you can get an answer.";
+    if (v.message.trim().length < 10) bad.message = "Write at least 10 characters.";
+    setErrs(bad); const first = Object.keys(bad)[0]; if (first) { document.getElementById(`c-${first}`)?.focus(); return; }
+    setState("sending");
+    try {
+      const r = await fetch(action, { method: "POST", signal: AbortSignal.timeout(20000), headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name: v.name.trim(), email: v.email.trim(), topic: v.topic, message: v.message.trim(), _subject: `Dmon website: ${v.topic}`, _template: "table", _honey: trap }) });
+      const answer = await r.json(); setState(r.ok && String(answer.success) === "true" ? "sent" : "failed");
+    } catch { setState("failed"); }
+  };
+  if (state === "sent") return <div ref={done} tabIndex={-1} className="card yel" role="status"><h2>Message sent</h2><p>Thank you, {v.name.trim()}. The answer will go to {v.email.trim()}.</p><button type="button" className="btn light" onClick={() => { setV({ ...v, message: "" }); setState("idle"); }}>Write another</button></div>;
+  const p = (id: keyof Mail) => ({ id: `c-${id}`, name: id, value: v[id], "aria-invalid": errs[id] ? true : undefined, "aria-describedby": errs[id] ? `e-${id}` : undefined, onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => { setV({ ...v, [id]: e.target.value }); setErrs({ ...errs, [id]: undefined }); } });
+  const err = (id: keyof Mail) => errs[id] && <p id={`e-${id}`} className="err">{errs[id]}</p>;
+  const mail = `mailto:${email}?subject=${encodeURIComponent(`Dmon website: ${v.topic}`)}&body=${encodeURIComponent(v.message.slice(0, 1500))}`;
+  return <form className="form" onSubmit={send} noValidate>
+    <div className="field"><label htmlFor="c-name">Your name</label><input type="text" autoComplete="name" maxLength={80} required {...p("name")} />{err("name")}</div>
+    <div className="field"><label htmlFor="c-email">Your email</label><input type="email" autoComplete="email" maxLength={160} required {...p("email")} />{err("email")}</div>
+    <div className="field"><label htmlFor="c-topic">What is it about?</label><select {...p("topic")}>{["Question", "Idea", "Working together", "Something else"].map((o) => <option key={o}>{o}</option>)}</select></div>
+    <div className="field"><label htmlFor="c-message">Message</label><textarea rows={8} maxLength={4000} required {...p("message")} />{err("message")}</div>
+    <div className="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label></div>
+    {state === "failed" && <div ref={done} tabIndex={-1} className="card" role="alert"><h3>Your message was not sent</h3><p>It is still in the form. Try again, or send it as an email.</p><p><a className="btn light" href={mail}>Open in your email app</a></p></div>}
+    <button className="btn dark" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send message"}</button>
+  </form>;
+}
