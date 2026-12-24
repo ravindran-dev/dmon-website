@@ -65,8 +65,7 @@ export default function Home() {
       <p className="row"><Button href="/install/" kind="light">Installation guide</Button></p>
     </Section>
 
-    <Section tone="s"><div className="split mid"><Portrait />
-      <div><h2>Built in the open by one developer</h2><p>Dmon is made by Ravindran S, a software engineer who likes Linux systems and keyboard-first tools. The code, the known problems and the plans are public.</p><p className="row"><Button href="/developer/">Meet the developer</Button><Button href={REPO} kind="light">Read the source</Button></p></div></div>
+    <Section tone="s" className="me"><div><h2>Built in the open by one developer</h2><p>Dmon is made by Ravindran S, a software engineer who likes Linux systems and keyboard-first tools. The code, the known problems and the plans are public.</p><p className="row"><Button href="/developer/">Meet the developer</Button><Button href={REPO} kind="light">Read the source</Button></p></div><Portrait />
     </Section>
 
     <Section tone="y" className="final"><h2 className="huge">Make your desktop yours.</h2><p className="row"><Button href="/download/">{file ? "Download Dmon OS" : "Get Dmon"}</Button><Button href="/install/" kind="light">Read the installation guide</Button></p><p className="note">{captured}</p></Section>
