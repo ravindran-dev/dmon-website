@@ -33,3 +33,7 @@ export function Faq({ items }: { items: [string, ReactNode][] }) {
   return <div className="faq">{items.map(([q, a]) => <details key={q}><summary>{q}</summary><div>{a}</div></details>)}</div>;
 }
 export const captured = "Screenshots were taken on 24 December 2026 from the current Dmon source, in a demo session.";
+/** The developer's portrait, the same one as on ravindran-dev.github.io. */
+export function Portrait({ eager }: { eager?: boolean }) {
+  return <figure className="portrait"><img src="/branding/ravindran.webp" width="1000" height="1241" alt="Illustrated portrait of Ravindran S" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} /><figcaption><b>Ravindran S</b><span>Developer of Dmon OS</span></figcaption></figure>;
+}

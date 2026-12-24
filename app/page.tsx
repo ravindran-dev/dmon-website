@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button, Section, Shot, captured } from "@/components/ui";
+import { Button, Section, Shot, captured, Portrait } from "@/components/ui";
 import { ThemeStage, Marquee } from "@/components/client";
 import { themes, apps } from "@/lib/features";
 import { meta, REPO, SITE, DEV } from "@/lib/site";
@@ -65,7 +65,7 @@ export default function Home() {
       <p className="row"><Button href="/install/" kind="light">Installation guide</Button></p>
     </Section>
 
-    <Section tone="s"><div className="split mid"><img src="/branding/lion.webp" width="900" height="900" alt="The Dmon lion" loading="lazy" className="lion" />
+    <Section tone="s"><div className="split mid"><Portrait />
       <div><h2>Built in the open by one developer</h2><p>Dmon is made by Ravindran S, a software engineer who likes Linux systems and keyboard-first tools. The code, the known problems and the plans are public.</p><p className="row"><Button href="/developer/">Meet the developer</Button><Button href={REPO} kind="light">Read the source</Button></p></div></div>
     </Section>
 

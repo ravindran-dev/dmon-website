@@ -9,7 +9,7 @@
 | New ISO | Build, test in a VM, upload, then add it to `releases.json` |
 | ISO signature | Create a release signing key and publish its fingerprint |
 | Private security reports | Turn on private vulnerability reporting in the Dmon repository, then update `/security` |
-| Donations | Choose a provider and send its link |
+| Donations | The UPI panel is built. Add the UPI ID and payee name to `content/donate.json` |
 | Developer page wording | Confirm the first-person text |
 | Gaming Hub banner artwork | Confirm its origin and licence |
 | Security headers | GitHub Pages cannot send them. The content policy is a meta tag; frame blocking needs another host or a proxy |

@@ -84,3 +84,21 @@ export function ReportForm({ fields, repo, prefix }: { fields: Field[]; repo: st
         : <a className="btn dark" href={url} target="_blank" rel="noopener noreferrer">Continue on GitHub</a>}</div>}
   </form>;
 }
+
+type PayOption = { label: string; link: string; qr: string };
+/** UPI details, a QR code per amount and a link that opens the payer's own UPI app. */
+export function PayPanel({ id, name, options }: { id: string; name: string; options: PayOption[] }) {
+  const [at, setAt] = useState(0); const [copied, setCopied] = useState(""); const o = options[at]; const group = useId();
+  const copy = async () => { try { await navigator.clipboard.writeText(id); setCopied("Copied"); } catch { setCopied("Select the ID to copy it"); } setTimeout(() => setCopied(""), 2000); };
+  return <div className="pay">
+    <div className="pay-qr"><div role="img" aria-label={`UPI QR code to pay ${name}, ${o.label}`} dangerouslySetInnerHTML={{ __html: o.qr }} /><p>Scan with any UPI app</p></div>
+    <div className="pay-do">
+      <h2>Support Dmon</h2>
+      <fieldset className="chips"><legend>Amount</legend>{options.map((x, i) => <label key={x.label} className={i === at ? "on" : ""}><input type="radio" name={group} checked={i === at} onChange={() => setAt(i)} />{x.label}</label>)}</fieldset>
+      <dl><div><dt>Paying</dt><dd>{name}</dd></div><div><dt>UPI ID</dt><dd><code>{id}</code></dd></div></dl>
+      <p className="row"><a className="btn dark" href={o.link}>Pay with a UPI app</a><button type="button" className="btn light" onClick={copy}>Copy UPI ID</button></p>
+      <p role="status">{copied}</p>
+      <p>The button works on a phone with a UPI app. Check the name in your app before you pay. This site never sees your payment details.</p>
+    </div>
+  </div>;
+}
