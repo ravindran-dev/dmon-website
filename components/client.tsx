@@ -89,6 +89,8 @@ type PayOption = { label: string; link: string; qr: string };
 /** UPI details, a QR code per amount and a link that opens the payer's own UPI app. */
 export function PayPanel({ id, name, options }: { id: string; name: string; options: PayOption[] }) {
   const [at, setAt] = useState(0); const [copied, setCopied] = useState(""); const o = options[at]; const group = useId();
+  // the home page links to an amount, for example /donate/?amount=500
+  useEffect(() => { const want = new URLSearchParams(location.search).get("amount"); const i = want ? options.findIndex((x) => x.label.replace(/\D/g, "") === want) : -1; if (i > 0) setAt(i); }, [options]);
   const copy = async () => { try { await navigator.clipboard.writeText(id); setCopied("Copied"); } catch { setCopied("Select the ID to copy it"); } setTimeout(() => setCopied(""), 2000); };
   return <div className="pay">
     <div className="pay-qr"><div role="img" aria-label={`UPI QR code to pay ${name}, ${o.label}`} dangerouslySetInnerHTML={{ __html: o.qr }} /><p>Scan with any UPI app</p></div>

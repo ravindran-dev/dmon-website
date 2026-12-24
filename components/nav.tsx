@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 export type Place = { t: string; h: string; k: string };
 const main = [["Overview", "/"], ["Features", "/features/"], ["Apps", "/apps/"], ["Docs", "/docs/"], ["Releases", "/releases/"]];
-const more = [["Developer", "/developer/"], ["Roadmap", "/roadmap/"], ["Connect", "/connect/"], ["Donate", "/donate/"], ["Feedback", "/feedback/"], ["Report a bug", "/issues/"]];
+const more = [["Developer", "/developer/"], ["Products", "/developer/products/"], ["Roadmap", "/roadmap/"], ["Connect", "/connect/"], ["Donate", "/donate/"], ["Feedback", "/feedback/"], ["Report a bug", "/issues/"]];
 export function Header({ cta, places }: { cta: string; places: Place[] }) {
   const path = usePathname(); const [open, setOpen] = useState(false); const [find, setFind] = useState(false); const bar = useRef<HTMLElement>(null);
   const dlg = useRef<HTMLDialogElement>(null), det = useRef<HTMLDetailsElement>(null);
@@ -24,7 +24,7 @@ export function Header({ cta, places }: { cta: string; places: Place[] }) {
     addEventListener("scroll", move, { passive: true }); document.addEventListener("keydown", key); const el = bar.current; el?.addEventListener("focusin", back);
     return () => { removeEventListener("scroll", move); document.removeEventListener("keydown", key); el?.removeEventListener("focusin", back); };
   }, []);
-  const on = (h: string) => (h === "/" ? path === "/" : path.startsWith(h.slice(0, -1)));
+  const on = (h: string) => (h === "/" || h === "/developer/" ? path === h : path.startsWith(h.slice(0, -1)));
   const item = ([t, h]: string[]) => <li key={h}><Link href={h} aria-current={on(h) ? "page" : undefined}>{t}</Link></li>;
   return <><header className="top" ref={bar}><div className="wrap">
     <Link href="/" className="brand" aria-label="Dmon OS home"><img src="/branding/lion-256.webp" width="68" height="68" alt="" /><span>Dmon OS</span></Link>
@@ -58,10 +58,18 @@ function Finder({ places, close }: { places: Place[]; close: () => void }) {
 
 const tour: Record<string, [string, string]> = {
   "/features/": ["Apps", "/apps/"], "/apps/": ["Get Dmon", "/download/"], "/download/": ["Install guide", "/install/"], "/install/": ["Documentation", "/docs/"], "/docs/": ["Roadmap", "/roadmap/"], "/releases/": ["Roadmap", "/roadmap/"],
-  "/roadmap/": ["The developer", "/developer/"], "/developer/": ["Write to me", "/contact/"], "/connect/": ["Support Dmon", "/donate/"], "/donate/": ["Features", "/features/"], "/feedback/": ["Roadmap", "/roadmap/"], "/issues/": ["Documentation", "/docs/"], "/security/": ["Privacy", "/privacy/"], "/privacy/": ["Licences", "/license/"], "/license/": ["The developer", "/developer/"], "/contact/": ["The developer", "/developer/"],
+  "/roadmap/": ["The developer", "/developer/"], "/developer/": ["My other products", "/developer/products/"], "/developer/products/": ["Write to me", "/contact/"], "/connect/": ["Support Dmon", "/donate/"], "/donate/": ["Features", "/features/"], "/feedback/": ["Roadmap", "/roadmap/"], "/issues/": ["Documentation", "/docs/"], "/security/": ["Privacy", "/privacy/"], "/privacy/": ["Licences", "/license/"], "/license/": ["The developer", "/developer/"], "/contact/": ["The developer", "/developer/"],
 };
 /** The next stop at the end of a page. */
 export function NextUp() {
   const next = tour[usePathname()]; if (!next) return null;
   return <nav className="nextup" aria-label="Next page"><Link href={next[1]}><span className="wrap"><small>Next</small><b>{next[0]}</b><i aria-hidden="true">→</i></span></Link></nav>;
+}
+
+/** One quiet line under the header. It scrolls away, and closing it is remembered in this browser only. */
+export function TipLine() {
+  const path = usePathname(); if (path.startsWith("/donate")) return null;
+  const close = () => { document.documentElement.classList.add("notip"); try { localStorage.setItem("tip", "off"); } catch { /* private window: it comes back next time */ } document.getElementById("main")?.focus({ preventScroll: true }); };
+  return <aside className="tipline" aria-label="Support Dmon"><Link href="/donate/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21S3 14.6 3 8.4A4.9 4.9 0 0 1 12 5.8a4.9 4.9 0 0 1 9 2.6C21 14.6 12 21 12 21Z" fill="currentColor" /></svg><span>Dmon is free<span className="wide"> and built by one developer</span>.</span> <b>Chip in <i aria-hidden="true">→</i></b></Link>
+    <button type="button" aria-label="Hide this message" onClick={close}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg></button></aside>;
 }

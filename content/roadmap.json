@@ -1,5 +1,5 @@
 {
- "Shipped in source": ["Twelve themes and the live theme picker", "Files, Camera, Clock, Gaming Hub and Jarvis", "Dmon Tools: recorder, focus, text grab, screens and restore points", "Dmon Shield and the system update window", "The lion logo on every surface"],
+ "Shipped in source": ["Twelve themes and the live theme picker", "Files, Camera, Clock, Gaming Hub and Jarvis", "Dmon Tools: recorder, focus, text grab, screens and restore points", "Dmon Shield and the system update window", "Window switcher, quick look and desktop widgets", "The lion logo on every surface"],
  "In progress": ["A new ISO with the current desktop, apps and logo", "Installs tested on physical hardware", "Package builds in a clean chroot"],
  "Planned": ["A release signing key and signed ISOs", "A public Dmon package repository, so Dmon updates with pacman", "Dmon Studio, an app for making themes", "Welcome to Dmon, a first-run guide"],
  "Exploring": ["Secure Boot support", "A full Dmon icon set"]

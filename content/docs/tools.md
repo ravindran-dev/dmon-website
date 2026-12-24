@@ -38,3 +38,19 @@ Only Flatpak apps can be limited. Programs from pacman run with all your rights 
 ## Accessibility
 
 Change the text and pointer size, or open the magnifier with **Super + Alt + M**. The magnifier enlarges a still picture of the screen. The screen reader needs the `orca` package.
+
+## Window switcher
+
+Hold **Alt** and press **Tab**. Each window shows as a live picture, last used first. Keep pressing **Tab** to move on, add **Shift** to go back, and let go of **Alt** to open the window.
+
+## Phone
+
+Open Tools, then Phone. The page works with a phone paired through KDE Connect. If Dmon Shield's firewall is on, choose **Let phones in** first.
+
+## Exam mode
+
+Open Tools and turn on Exam mode before a fullscreen exam in the browser. No window can take the focus, and notifications and automatic locking pause until you turn it off.
+
+## Hotspot
+
+Press **Super + Shift + H** to share your connection over Wi-Fi. If a phone is slow, **Hotspot doctor** in Tools checks the connection and tells you what to fix.

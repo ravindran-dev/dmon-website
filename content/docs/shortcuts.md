@@ -31,6 +31,8 @@ Press **Super + H** on Dmon for the full, searchable list.
 | `Super + Shift + 1` to `5` | Move the window there |
 | `Super + Ctrl + Left / Right` | Previous or next workspace |
 
+With the mouse, drag a window by its top edge onto a workspace number on the bar to move it there.
+
 ## Everyday tools
 
 | Keys | Action |
@@ -43,6 +45,10 @@ Press **Super + H** on Dmon for the full, searchable list.
 | `Super + Alt + R` | Start or stop a recording |
 | `Super + Alt + T` | Text grab |
 | `Super + Alt + S` | Dmon Shield |
+| `Super + Alt + C` | Format Wheel |
+| `Super + Shift + H` | Hotspot |
+| `Super + Shift + T` | Speed test |
+| `Super + N` | Notifications |
 | `Print` | Screenshot |
 | `Super + Shift + S` | Copy part of the screen |
 | `Super + Escape` | Lock |

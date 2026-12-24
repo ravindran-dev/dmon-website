@@ -4,9 +4,11 @@ import { ThemeStage, Marquee } from "@/components/client";
 import { themes, apps } from "@/lib/features";
 import { meta, REPO, SITE, DEV } from "@/lib/site";
 import { current, iso, size } from "@/lib/releases";
+import { pay } from "@/lib/donate";
 export const metadata = meta("Dmon OS: Your desktop. Your rules.", "A keyboard-first Linux desktop based on Arch Linux and SwayFX, with twelve themes, its own apps and tools that work together.", "/");
 const stack = ["Arch Linux", "SwayFX", "Wayland", "Waybar", "GTK", "Rust", "PipeWire", "pacman", "FFmpeg", "kitty"];
-export default function Home() {
+export default async function Home() {
+  const gift = await pay();
   const file = current && iso(current);
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "WebSite", name: "Dmon OS", url: SITE },
@@ -72,6 +74,15 @@ export default function Home() {
 
     <Section tone="s" className="me"><div><h2>Built in the open by one developer</h2><p>Dmon is made by Ravindran S, a software engineer who likes Linux systems and keyboard-first tools. The code, the known problems and the plans are public.</p><p className="row"><Button href="/developer/">Meet the developer</Button><Button href={REPO} kind="light">Read the source</Button></p></div><Portrait />
     </Section>
+
+    {gift && <Section tone="w" id="support" className="support"><div className="ask">
+      <div><h2 className="huge">Dmon is free.<br />You can help keep it going.</h2>
+        <p className="lead">There are no ads, no paid version and no company behind it. One developer builds Dmon, and your support pays for test computers, hosting and time.</p>
+        <ul className="amounts" aria-label="Choose an amount to give">{gift.options.slice(1).map((o) => <li key={o.label}><Link href={`/donate/?amount=${o.label.replace(/\D/g, "")}`}>{o.label}</Link></li>)}</ul>
+        <p className="row"><Button href="/donate/">Donate to the developer</Button><Button href={REPO} kind="light">Star it on GitHub</Button></p>
+        <p className="note">Giving is optional and never unlocks anything.</p></div>
+      <div className="card yel tip"><div role="img" aria-label={`UPI QR code to support ${gift.name}`} dangerouslySetInnerHTML={{ __html: gift.options[0].qr }} /><p><b>Scan with any UPI app</b><br />Paying {gift.name}</p></div>
+    </div></Section>}
 
     <Section tone="y" className="final"><h2 className="huge">Make your desktop yours.</h2><p className="row"><Button href="/download/">{file ? "Download Dmon OS" : "Get Dmon"}</Button><Button href="/install/" kind="light">Read the installation guide</Button></p><p className="note">{captured}</p></Section>
   </>;

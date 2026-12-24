@@ -1,6 +1,6 @@
 # Product evidence
 
-Checked on 2026-12-24 against Dmon `68e3ffa` and the ISO built from `f5ae489` (2026-12-12). Paths are in the Dmon repository.
+Checked on 2026-12-24 against Dmon `59ff578` and the ISO built from `f5ae489` (2026-12-12). Paths are in the Dmon repository.
 
 | Claim | Evidence | Status | On the site |
 | --- | --- | --- | --- |
@@ -18,5 +18,5 @@ Checked on 2026-12-24 against Dmon `68e3ffa` and the ISO built from `f5ae489` (2
 
 ## Screenshots
 
-Captured on 2026-12-24 at 3840x2160 with the installed build in a sandbox with its own home folder and demo user. It has a virtual sound output, a virtual wired network without internet and a virtual Bluetooth adapter, so the bar shows a complete state. The landscape wallpaper was generated for this site. Camera shows no device, and the update window has no screenshot because it needs a connection. The Gaming Hub banner is artwork from the Dmon repository.
+Captured on 2026-12-24 at 3840x2160 with the installed build in a sandbox with its own home folder and demo user. It has a virtual sound output, a virtual wired network without internet and a virtual Bluetooth adapter, so the bar shows a complete state. The landscape wallpaper was generated for this site. Camera shows no device, and the update window shows a sample list of package versions, because the sandbox has no connection. The Gaming Hub banner is artwork from the Dmon repository.
 Not used: the lofi and Dmon Gate wallpapers (licence unknown) and older images with the previous logo.

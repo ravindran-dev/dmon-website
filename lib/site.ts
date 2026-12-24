@@ -14,4 +14,4 @@ export function meta(title: string, description: string, path: string): Metadata
     openGraph: { title: full, description, url: SITE + path, siteName: "Dmon OS", type: "website", images: [{ url: SITE + "/branding/og.png", width: 1200, height: 630, alt: "Dmon OS: Your desktop. Your rules." }] },
     twitter: { card: "summary_large_image", title: full, description, images: [SITE + "/branding/og.png"] } };
 }
-export const routes = ["/", "/features/", "/apps/", "/download/", "/install/", "/docs/", "/releases/", "/roadmap/", "/developer/", "/connect/", "/contact/", "/donate/", "/feedback/", "/issues/", "/security/", "/privacy/", "/license/"];
+export const routes = ["/", "/features/", "/apps/", "/download/", "/install/", "/docs/", "/releases/", "/roadmap/", "/developer/", "/developer/products/", "/connect/", "/contact/", "/donate/", "/feedback/", "/issues/", "/security/", "/privacy/", "/license/"];

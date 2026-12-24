@@ -22,3 +22,11 @@ Drop images, documents, audio or video on the lion in the bar. The Format Wheel 
 ## Restart and shut down
 
 Both ask for confirmation. To turn that off, set `confirm_power` to `false` in `~/.config/dmon/hub.json`.
+
+## Desktop widgets
+
+Open the Hub, go to **Settings** and choose **Desktop widgets**. There are eight: media player, weather, system rings, activity, calendar, month calendar, clock, and a memory and CPU graph. They sit on the wallpaper, below your windows.
+
+## Google account
+
+Run `dmon account connect` to add your calendar, tasks and mail counts. It is optional, and you need your own free Google Cloud project first. The command prints the steps. `dmon account disconnect` removes everything it stored.
