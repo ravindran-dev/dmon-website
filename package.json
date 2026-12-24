@@ -1,0 +1,31 @@
+{
+  "name": "dmon-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "dev": "npm run fonts && next dev",
+    "validate": "node scripts/validate-release.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run fonts && npm run validate && next build && node scripts/csp.mjs",
+    "check": "node scripts/check-links.mjs",
+    "test": "node --test tests/release.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "marked": "^18.4.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

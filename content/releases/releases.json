@@ -1,0 +1,42 @@
+[
+  {
+    "version": "0.2.0-preview.2",
+    "channel": "preview",
+    "status": "superseded",
+    "publishedAt": "2026-12-12",
+    "sourceRef": "f5ae489",
+    "summary": "The first bootable Dmon image: an arrow-key installer and offline Standard and Minimal installs.",
+    "notesUrl": "https://github.com/ravindran-dev/Dmon/releases/tag/v0.2.0-preview.1",
+    "changes": [
+      "The bar and wallpaper now appear on installed systems.",
+      "Added an arrow-key installer menu.",
+      "Added the power profile popup.",
+      "Added a loader while files open."
+    ],
+    "knownIssues": [
+      "Uses the earlier Dmon logo and look.",
+      "Does not include Files, Camera, Clock, Gaming Hub, Jarvis or Dmon Tools.",
+      "No image viewer or working file manager.",
+      "Signed with a development package key. The ISO itself has no detached signature.",
+      "No public Dmon package repository, so Dmon's own parts do not update through pacman.",
+      "Secure Boot is not supported.",
+      "Tested in virtual machines only, not on physical hardware."
+    ],
+    "artifacts": [
+      {
+        "kind": "iso",
+        "filename": "dmon-linux-2026.12.12-x86_64-full.iso",
+        "url": "https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.12-x86_64-full.iso",
+        "bytes": 4425175040,
+        "sha256": "e5969b7351a8e8dfe79c25dda2ab5e7ec12b3a7b18e5b4afdef22754adad93f3",
+        "architecture": "x86_64",
+        "edition": "Full (offline install)"
+      },
+      {
+        "kind": "checksum",
+        "filename": "dmon-linux-2026.12.12-x86_64-full.iso.sha256",
+        "url": "https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.12-x86_64-full.iso.sha256"
+      }
+    ]
+  }
+]
