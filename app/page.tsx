@@ -19,7 +19,6 @@ export default function Home() {
         <div className="hero-side">
           <p className="lead">Dmon is a Linux desktop you drive from the keyboard. It is based on Arch Linux, and everything on screen shares one theme, one search and one set of shortcuts.</p>
           <p className="row"><Button href="/download/">{file ? "Download Dmon OS" : "Get Dmon"}</Button><Button href="/features/" kind="light">Explore the desktop</Button></p>
-          <p className="facts">{current && file ? `${current.version} · ${file.architecture} · ${size(file.bytes!)}` : "Development preview · x86_64 · MIT-licensed Dmon code"}</p>
         </div>
       </div>
       <ThemeStage themes={themes} />
