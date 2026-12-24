@@ -44,14 +44,18 @@ export const groups: Group[] = [
   ] },
 ];
 export const themes = [
-  { id: "void", name: "Void", note: "Deep slate and signature lime. The default.", swatch: ["#090B0E", "#B8F53D"], alt: "Dmon Hub on the Void desktop" },
-  { id: "cyberpunk", name: "Cyberpunk", note: "Violet, cyan and magenta on deep night.", swatch: ["#07050D", "#A97BFF"], alt: "Tiled terminals and Dmon Clock in the Cyberpunk theme" },
-  { id: "clay", name: "Clay", note: "Warm peach paper with a rust accent. Light.", swatch: ["#FBE6DA", "#8F3500"], alt: "Dmon Hub on the light Clay desktop" },
-  { id: "aurora", name: "Aurora", note: "Night blue with aurora green.", swatch: ["#04081A", "#5CF0B0"], alt: "Dmon Hub on the Aurora desktop" },
-  { id: "ember", name: "Ember", note: "Warm charcoal and orange.", swatch: ["#0E0503", "#FF8A3D"], alt: "Theme picker on the Ember desktop" },
-  { id: "frost", name: "Frost", note: "Pure black on paper white. Light.", swatch: ["#FFFFFF", "#111111"], alt: "Dmon Hub on the light Frost desktop" },
-  { id: "dusk", name: "Dusk", note: "Quiet plum with a dusty rose.", swatch: ["#0F0B13", "#E0A0B4"], alt: "Screen recorder on the Dusk desktop" },
-  { id: "dune", name: "Dune", note: "Soft stone and pale sand gold.", swatch: ["#12110F", "#D6BE8A"], alt: "Tiled terminals and Dmon Clock in the Dune theme" },
+  { id: "void", name: "Void", note: "Deep slate and signature lime. The default.", swatch: ["#090B0E", "#B8F53D"], alt: "The Dmon desktop with the Hub open in the Void theme" },
+  { id: "cyberpunk", name: "Cyberpunk", note: "Violet, cyan and magenta on deep night.", swatch: ["#0A0812", "#B07CFF"], alt: "The Dmon desktop with the Hub open in the Cyberpunk theme" },
+  { id: "clay", name: "Clay", note: "Warm peach paper with a rust accent. Light.", swatch: ["#F9D8CC", "#963800"], alt: "The Dmon desktop with the Hub open in the Clay theme" },
+  { id: "aurora", name: "Aurora", note: "Night blue with aurora green.", swatch: ["#070B12", "#5EF0B4"], alt: "The Dmon desktop with the Hub open in the Aurora theme" },
+  { id: "ember", name: "Ember", note: "Warm charcoal and orange.", swatch: ["#0D0A08", "#FF8A3D"], alt: "The Dmon desktop with the Hub open in the Ember theme" },
+  { id: "frost", name: "Frost", note: "Pure black on paper white. Light.", swatch: ["#ECECEC", "#1A1A1A"], alt: "The Dmon desktop with the Hub open in the Frost theme" },
+  { id: "dusk", name: "Dusk", note: "Quiet plum with a dusty rose.", swatch: ["#100D14", "#E3A6B8"], alt: "The Dmon desktop with the Hub open in the Dusk theme" },
+  { id: "carbon", name: "Carbon", note: "Neutral charcoal with electric blue.", swatch: ["#161616", "#4F9DFF"], alt: "The Dmon desktop with the Hub open in the Carbon theme" },
+  { id: "dune", name: "Dune", note: "Soft stone and pale sand gold.", swatch: ["#121110", "#DCC296"], alt: "The Dmon desktop with the Hub open in the Dune theme" },
+  { id: "amoled", name: "AMOLED", note: "True black for OLED screens.", swatch: ["#000000", "#B8F53D"], alt: "The Dmon desktop with the Hub open in the AMOLED theme" },
+  { id: "mono", name: "Mono", note: "Black, white and nothing else.", swatch: ["#0A0A0B", "#CFCFD2"], alt: "The Dmon desktop with the Hub open in the Mono theme" },
+  { id: "minimal", name: "Minimal", note: "Neutral greys. Lime appears only where the focus is.", swatch: ["#0B0B0C", "#B8F53D"], alt: "The Dmon desktop with the Hub open in the Minimal theme" },
 ];
 export type App = { slug: string; name: string; line: string; kind: "Application" | "Part of the desktop"; shot: string; size: [number, number]; alt: string; status: Status; text: string; can: string[]; know: string[]; start: string };
 export const apps: App[] = [
@@ -61,7 +65,7 @@ export const apps: App[] = [
     text: "Files opens in your theme's colours and icons, with places on the left and quick look on the Space key. Dmon currently opens GNOME Files (Nautilus) with Dmon's styling by default. Dmon's own file manager is included as well.", can: ["Grid and list views", "Search through folders and subfolders", "Preview with Space", "Convert files with the Format Wheel"], know: ["The default window is GNOME Files, an upstream GNOME project, styled by Dmon.", "The first ISO does not include a working file manager."] },
   { slug: "camera", name: "Dmon Camera", kind: "Application", line: "Photos, video, scans and QR codes", shot: "camera", size: [1520, 950], alt: "Dmon Camera with its Studio panel open and no camera connected", status: "source", start: "Search for Camera in the Hub",
     text: "A camera app written in Rust. It starts with the camera off, and releases it when you leave the capture pages.", can: ["Photo with timer, burst and aspect ratios", "Video with microphone, saved through FFmpeg", "Portrait blur processed on your computer", "Scan documents to PDF, with text recognition", "Read QR codes, and confirm links before they open"], know: ["Portrait works best with one centred person.", "Text recognition needs Tesseract language data."] },
-  { slug: "clock", name: "Dmon Clock", kind: "Application", line: "Clock, alarms, timer and world time", shot: "desk-dune", size: [1920, 1080], alt: "Dmon Clock beside two terminals in the Dune theme", status: "source", start: "Search for Clock in the Hub",
+  { slug: "clock", name: "Dmon Clock", kind: "Application", line: "Clock, alarms, timer and world time", shot: "clock", size: [1920, 1080], alt: "Dmon Clock beside two terminals in the Dune theme", status: "source", start: "Search for Clock in the Hub",
     text: "A big, calm clock with everything around it: alarms, a stopwatch with laps, a countdown and cities around the world.", can: ["One-time and daily alarms with snooze", "Stopwatch with laps", "World clock", "Fullscreen desk clock"], know: ["Alarms ring only while the app is running and the computer is awake.", "Weather is off until you set a location. It then asks wttr.in."] },
   { slug: "gaming-hub", name: "Dmon Gaming Hub", kind: "Application", line: "Your games and hardware in one window", shot: "gaming", size: [1520, 950], alt: "Dmon Gaming Hub home page with an empty library", status: "source", start: "Run dmon gaming",
     text: "Finds games from Steam, Epic (through Legendary), Lutris, Heroic, Flatpak and AppImages, and shows live CPU, GPU and memory readings beside them.", can: ["Launch and install from connected stores", "Choose the graphics card for custom commands", "Turn on GameMode, MangoHud and an FPS limit", "Follow downloads and controller battery"], know: ["GameMode and MangoHud are optional packages.", "Windows games may need Wine or Proton, and some will not run."] },

@@ -23,7 +23,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <Header cta={current ? "Download ISO" : "Get Dmon"} />
     <main id="main" tabIndex={-1}>{children}</main>
     <footer className="foot"><div className="wrap">
-      <div className="fbrand"><img src="/branding/icon-128.webp" width="72" height="72" alt="" loading="lazy" /><p className="big">Own your space.</p>
+      <div className="fbrand"><img src="/branding/lion-256.webp" width="128" height="128" alt="" loading="lazy" /><p className="big">Own your space.</p>
         <p><a className="sq" href={REPO} rel="noopener noreferrer">GitHub</a> <a className="sq" href={DEV.linkedin} rel="noopener noreferrer">LinkedIn</a></p></div>
       <nav aria-label="Footer" className="fcols">{cols.map(([t, l]) => <div key={t}><h2>{t}</h2><ul>{l.map(([n, h]) => <li key={h}><Link href={h}>{n}</Link></li>)}</ul></div>)}</nav>
       <p className="legal">© 2026 Ravindran S. Dmon’s own code is MIT licensed. Based on Arch Linux, and not affiliated with or endorsed by Arch Linux.</p>

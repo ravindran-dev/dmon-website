@@ -18,7 +18,7 @@ export function Shot({ name, alt, size = [880, 550], small, caption, eager, fram
   return <figure className={frame === undefined ? "shot" : "shot window"}>
     {frame !== undefined && <div className="bar" aria-hidden="true"><i /><i /><i /><span>{frame}</span></div>}
     <a href={src} data-zoom={alt} aria-label={`Enlarge: ${alt}`}>
-      <img src={src} srcSet={small ? `/shots/${name}-s.webp 1100w, ${src} 1920w` : undefined} sizes={small ? "(max-width: 900px) 94vw, 720px" : undefined} width={size[0]} height={size[1]} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
+      <img src={src} srcSet={small ? `/shots/${name}-s.webp 1100w, /shots/${name}-m.webp 2200w, ${src} 3840w` : undefined} sizes={small ? "(max-width: 1040px) 94vw, 980px" : undefined} width={size[0]} height={size[1]} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
     </a>
     {caption && <figcaption>{caption}</figcaption>}
   </figure>;

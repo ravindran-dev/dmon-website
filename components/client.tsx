@@ -32,7 +32,7 @@ export function ThemeStage({ themes }: { themes: T[] }) {
     <figure className="shot window">
       <div className="bar" aria-hidden="true"><i /><i /><i /><span>Dmon {t.name}</span></div>
       <a href={`/shots/desk-${t.id}.webp`} data-zoom={t.alt} aria-label={`Enlarge: ${t.alt}`}>
-        <img key={t.id} src={`/shots/desk-${t.id}.webp`} srcSet={`/shots/desk-${t.id}-s.webp 1100w, /shots/desk-${t.id}.webp 1920w`} sizes="(max-width: 900px) 94vw, 1180px" width={1920} height={1080} alt={t.alt} fetchPriority="high" />
+        <img key={t.id} src={`/shots/desk-${t.id}.webp`} srcSet={`/shots/desk-${t.id}-s.webp 1100w, /shots/desk-${t.id}-m.webp 2200w, /shots/desk-${t.id}.webp 3840w`} sizes="(max-width: 1460px) 93vw, 1340px" width={1920} height={1080} alt={t.alt} fetchPriority="high" />
       </a>
     </figure>
     <fieldset className="chips"><legend>Try a theme</legend>

@@ -16,7 +16,7 @@ export function Header({ cta }: { cta: string }) {
   const on = (h: string) => (h === "/" ? path === "/" : path.startsWith(h.slice(0, -1)));
   const item = ([t, h]: string[]) => <li key={h}><Link href={h} aria-current={on(h) ? "page" : undefined}>{t}</Link></li>;
   return <header className="top"><div className="wrap">
-    <Link href="/" className="brand" aria-label="Dmon OS home"><img src="/branding/icon-128.webp" width="48" height="48" alt="" /><span>Dmon OS</span></Link>
+    <Link href="/" className="brand" aria-label="Dmon OS home"><img src="/branding/lion-256.webp" width="68" height="68" alt="" /><span>Dmon OS</span></Link>
     <nav aria-label="Main" className="main"><ul>{main.map(item)}<li><details ref={det}><summary>More</summary><ul>{more.map(item)}</ul></details></li></ul></nav>
     <Link className="btn dark small cta" href="/download/">{cta}</Link>
     <button type="button" className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}><span aria-hidden="true" />Menu</button>
