@@ -37,7 +37,7 @@ export function Header({ cta, places }: { cta: string; places: Place[] }) {
       <nav aria-label="Mobile"><ul>{[...main, ["Install", "/install/"], ...more].map(item)}</ul></nav>
       <Link className="btn dark" href="/download/">{cta}</Link>
     </dialog>
-  </div><span className="progress" aria-hidden="true" /></header>
+  </div><span className="readbar" aria-hidden="true" /></header>
   {find && <Finder places={places} close={() => setFind(false)} />}</>;
 }
 
