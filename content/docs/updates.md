@@ -11,7 +11,7 @@ Dmon is based on Arch Linux, which updates continuously. Read the [Arch news](ht
 sudo pacman -Syu
 ```
 
-In the current source, **Dmon Shield → View and update** does the same in a window, with security fixes listed first. The window also warns when the battery is low, and the update keeps going if you hide it.
+**Dmon Shield → View and update** does the same in a window, with security fixes listed first. The window also warns when the battery is low, and the update keeps going if you hide it.
 
 ## Dmon's own parts
 

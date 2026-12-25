@@ -1,19 +1,20 @@
 # Product evidence
 
-Checked on 2026-12-24 against Dmon `59ff578` and the ISO built from `f5ae489` (2026-12-12). Paths are in the Dmon repository.
+Checked on 2026-12-25 against the ISO built from Dmon `0dc06ab`, started and installed in virtual machines. Paths are in the Dmon repository.
 
 | Claim | Evidence | Status | On the site |
 | --- | --- | --- | --- |
-| Hub, launcher, clipboard, wallpaper, sound, calendar, notifications, power popups | `waybar/*-popup` at `f5ae489` | released (preview) | In the first ISO |
-| Installer, recovery, CLI, SDK, boot splash | `linux/docs`, `docs/cli.md` | released (preview) | In the first ISO |
-| Themes: 10 in the ISO, 12 in source | `branding/themes` | released / experimental | 12, picker marked as source |
-| Files, Camera, Clock, Gaming Hub, Jarvis | absent at `f5ae489`; `apps/`, `files/`, `core/gaming-engine` | experimental | In current source |
-| Tools, Shield, Focus, recorder, restore points | `docs/dmon-tools.md`, `docs/shield-focus-textgrab.md` | experimental | In current source, limits stated |
+| Hub, launcher, clipboard, wallpaper, sound, calendar, notifications, power popups | opened in the installed system | released (preview) | In the ISO |
+| Installer, recovery, CLI, SDK, boot splash | `linux/docs`, `docs/cli.md`; five automated installs | released (preview) | In the ISO |
+| Twelve themes and the picker | `branding/themes`; switched in the installed system | released (preview) | In the ISO |
+| Files, Camera, Clock, Gaming Hub | opened in the installed system; Camera without a camera, Gaming Hub without games | released (preview) | In the ISO |
+| Jarvis | the orb opens; answers need LocalMind, which is not in the ISO | experimental | In the ISO, needs LocalMind |
+| Tools, Shield, Focus, recorder, restore points | `docs/dmon-tools.md`, `docs/shield-focus-textgrab.md` | released (preview) | In the ISO, limits stated |
 | Power saver lowers refresh rate, effects and brightness, and starts when unplugged | `rust/dmon-daemon/src/powermode.rs` | experimental; battery life not measured, so no figure is given | Home page, features |
 | Installs on physical hardware | `linux/docs/known-issues.md` | unverified | "Not tested yet" |
 | Dual boot | simulated Windows disk image only | experimental | "Limited" |
 | Secure Boot | `linux/docs/requirements.md` | not-supported | Stated |
-| ISO size and SHA-256 | SourceForge, compared on 2026-12-24 | verified | Release history |
+| ISO size and SHA-256 | the built file and SourceForge, compared on 2026-12-25 | verified | Release history |
 | Signed ISO, public package repository, Dmon Studio, Welcome | known issues | planned | Roadmap |
 
 ## Screenshots

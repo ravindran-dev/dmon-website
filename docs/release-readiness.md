@@ -1,12 +1,12 @@
 # Release readiness
 
 - **Website:** ready. Checks run on every push.
-- **ISO:** the new image is not built. `/download` says so and offers the source install.
+- **ISO:** 0.3.0-preview.1 (2026-12-25), built from Dmon 0dc06ab, tested in virtual machines and published on SourceForge.
+- **Video:** `/install/` shows a launch film with every step, recorded from that ISO in a virtual machine. Original music made for it, no speech; captions included.
 
 | Open point | Owner action |
 | --- | --- |
-| `dmonos.tech` is parked | Set the DNS records in the README |
-| New ISO | Build, test in a VM, upload, then add it to `releases.json` |
+| Installs on physical hardware | Try the stick on a spare computer |
 | ISO signature | Create a release signing key and publish its fingerprint |
 | Private security reports | Turn on private vulnerability reporting in the Dmon repository, then update `/security` |
 | Developer page wording | Confirm the first-person text |

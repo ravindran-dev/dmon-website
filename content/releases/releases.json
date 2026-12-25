@@ -1,5 +1,46 @@
 [
   {
+    "version": "0.3.0-preview.1",
+    "channel": "preview",
+    "status": "published",
+    "publishedAt": "2026-12-25",
+    "sourceRef": "0dc06ab9e1f3d75b3b1c17edac988e95db74b1ba",
+    "summary": "The current Dmon desktop in one ISO: all twelve themes, the Dmon apps and tools, and the lion throughout.",
+    "changes": [
+      "Files, Camera, Clock, Gaming Hub and Format Wheel are installed.",
+      "Dmon Tools and Dmon Shield are included: recorder, focus, text grab, screens, restore points, permissions and firewall.",
+      "Twelve themes and the live theme picker.",
+      "The Dmon logo and splash appear from start-up to sign-in.",
+      "Pictures, video, PDF and text files open in a suitable app from the first start.",
+      "The live system starts faster, and the installer no longer waits on a broken connection."
+    ],
+    "knownIssues": [
+      "Tested in virtual machines only, not on physical hardware.",
+      "Secure Boot is not supported. Turn it off first.",
+      "Signed with a development package key. The ISO itself has no detached signature.",
+      "No public Dmon package repository, so Dmon's own parts do not update through pacman.",
+      "Jarvis needs LocalMind, which is installed separately. The AI usage panel is not included.",
+      "No web browser is chosen by default. Pick one under Optional software in the installer.",
+      "The Phone page needs KDE Connect, which is not installed."
+    ],
+    "artifacts": [
+      {
+        "kind": "iso",
+        "filename": "dmon-linux-2026.12.25-x86_64-full.iso",
+        "url": "https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.25-x86_64-full.iso",
+        "bytes": 4665417728,
+        "sha256": "4d388ee09a0086b3556ca50c72c010b54ef8c526d6bd38cb60aae8797f0cfb3e",
+        "architecture": "x86_64",
+        "edition": "Full (offline install)"
+      },
+      {
+        "kind": "checksum",
+        "filename": "dmon-linux-2026.12.25-x86_64-full.iso.sha256",
+        "url": "https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.25-x86_64-full.iso.sha256"
+      }
+    ]
+  },
+  {
     "version": "0.2.0-preview.2",
     "channel": "preview",
     "status": "superseded",

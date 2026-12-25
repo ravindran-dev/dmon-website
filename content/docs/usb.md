@@ -5,6 +5,8 @@ summary: Check the download, then make a stick that boots.
 order: 3
 verified: 2026-12-24
 ---
+[Watch the video](/install/#video) to see these steps on a real screen.
+
 ## Check the download
 
 Put the ISO and its `.sha256` file in the same folder.

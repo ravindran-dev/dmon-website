@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button, Code, Faq, Section, Shot, Ext, captured } from "@/components/ui";
+import { Button, Code, Faq, Film, Section, Shot, Ext, captured } from "@/components/ui";
 import { current, iso, size, day, releases } from "@/lib/releases";
 import { meta, REPO } from "@/lib/site";
 export const metadata = meta(current ? "Download" : "Get Dmon", current ? `Download Dmon OS ${current.version} for x86_64, with its checksum and verification steps.` : "The new Dmon ISO is being prepared. Install today's Dmon desktop on Arch Linux, or follow the release.", "/download/");
@@ -27,11 +27,12 @@ export default function Page() {
         <div className="card warn"><h3>Before you install</h3><ul>{current.knownIssues.map((k) => <li key={k}>{k}</li>)}</ul></div></Section>
     : <Section tone="w" id="files"><div className="split"><div><h2>ISO not published yet</h2><p>The download button will appear here once the new image has been built, tested and uploaded, with its size, checksum and release notes.</p><p>The first preview from December is kept in the <Link href={`/releases/${releases[0]?.version}/`}>release history</Link>. It has the earlier look and lacks most of the apps shown on this site, so we do not recommend it.</p></div>
         <div className="card yel"><h2>On Arch Linux today</h2><Code>{`git clone https://github.com/ravindran-dev/Dmon.git\ncd Dmon\n./install-dmon.sh --check\n./install-dmon.sh`}</Code><p>Files it replaces are backed up first. <Link href="/docs/arch/">Read the full guide</Link>.</p></div></div></Section>}
+    {current && <Section tone="c"><h2>How to install it</h2><p>Seven steps, from this page to your new desktop. It also works muted. <Link href="/install/">Read the steps instead</Link></p><Film /></Section>}
     <Section tone="s"><h2>Will it run on my computer?</h2><p>You need 4 GiB of memory and 20 GiB of storage at least; 8 GiB and a 64 GiB SSD are better. This table describes the ISO.</p>
       <ul className="compat">{compat.map(([n, t, s]) => <li key={n} className="card"><span className={`mark ${s}`}>{word[s]}</span><h3>{n}</h3><p>{t}</p></li>)}</ul></Section>
     <Section tone="w"><h2>Questions</h2><Faq items={[
       ["What is Dmon OS?", <p key="a">An Arch Linux based system with its own desktop, built around the SwayFX window manager. Arch Linux does not make or endorse it.</p>],
-      ["Do I need Arch Linux first?", <p key="a">Not with the ISO. Until the new one is published, yes: the current desktop installs on top of Arch.</p>],
+      ["Do I need Arch Linux first?", <p key="a">{current ? <>No. The ISO installs the whole system. If you already use Arch, you can <Link href="/docs/arch/">add the desktop to it</Link> instead.</> : "Not with the ISO. Until the new one is published, yes: the current desktop installs on top of Arch."}</p>],
       ["Can I try it without installing?", <p key="a">The ISO includes a live desktop that leaves your disks alone.</p>],
       ["Can I keep Windows?", <p key="a">The installer can use unallocated space and leaves existing partitions as they are. This was tested only with a simulated Windows disk, so back up everything first.</p>],
       ["How do updates work?", <p key="a">Arch packages update with pacman. There is no Dmon package repository yet, so Dmon’s own parts are updated from source. <Link href="/docs/updates/">More about updates</Link>.</p>],

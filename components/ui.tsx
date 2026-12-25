@@ -23,6 +23,17 @@ export function Shot({ name, alt, size = [880, 550], small, caption, eager, fram
     {caption && <figcaption>{caption}</figcaption>}
   </figure>;
 }
+/** The installation film: recorded from the real ISO, original music, nothing loads before Play. */
+export function Film() {
+  return <figure className="shot window film" id="video">
+    <div className="bar" aria-hidden="true"><i /><i /><i /><span>From download to desktop</span></div>
+    <video controls playsInline preload="none" poster="/video/install.webp" width={1920} height={1080} aria-label="Video: download, check, write and install Dmon OS">
+      <source src="/video/install.mp4" type="video/mp4" />
+      <track kind="captions" src="/video/install.vtt" srcLang="en" label="English" />
+      <a href="/video/install.mp4">Download the video</a>
+    </video>
+  </figure>;
+}
 export function Code({ children }: { children: string }) { return <div dangerouslySetInnerHTML={{ __html: codeHtml(children) }} />; }
 export function PageHead({ title, children, tone = "y", crumbs }: { title: ReactNode; children?: ReactNode; tone?: "y" | "s" | "c"; crumbs?: [string, string][] }) {
   return <section className={`sec head ${tone}`}><div className="wrap">

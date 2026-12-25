@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:01.900 --> 00:00:04.200
+Dmon OS.
+
+00:00:04.700 --> 00:00:10.000
+Own your space. One key opens everything.
+
+00:00:13.200 --> 00:00:16.000
+Twelve themes. One switch.
+
+00:00:16.400 --> 00:00:22.000
+Your tools, already installed: Dmon Hub, Tools, Camera, Clock, Gaming Hub, Files.
+
+00:00:22.600 --> 00:00:25.200
+Install it in seven steps.
+
+00:00:25.500 --> 00:00:35.750
+Step 1. Download the ISO. Open dmonos.tech/download and press Download ISO.
+
+00:00:36.199 --> 00:00:48.730
+Step 2. Check the file. OK means the download is complete. If it says FAILED, download it again.
+
+00:00:49.180 --> 00:01:07.738
+Step 3. Write it to a USB stick. This erases the stick, so check its name twice. On Windows or macOS, use balenaEtcher.
+
+00:01:08.188 --> 00:01:20.609
+Step 4. Start from the stick. Turn Secure Boot off, restart, and open the boot menu with F12, F8, F11 or Esc.
+
+00:01:21.059 --> 00:01:35.784
+Step 5. Answer the installer. Pick a disk and make your user. Nothing is written yet.
+
+00:01:36.234 --> 00:01:56.047
+Step 6. Review, then confirm. Type the disk’s name to start. Everything on that disk is erased.
+
+00:01:56.497 --> 00:02:13.147
+Step 7. Restart and sign in. Take the stick out, enter your password, and tap Super to open the Hub.
+
+00:02:14.297 --> 00:02:18.897
+Own your space. dmonos.tech
