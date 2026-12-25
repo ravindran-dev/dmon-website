@@ -14,11 +14,15 @@ dmon theme set aurora
 
 The bar, popups, notifications, lock screen, terminal and Dmon's apps change together.
 
+When you switch, the new colours sweep across the whole desktop. With `dmon motion off` or in power saver, the change is instant.
+
 ## The twelve themes
 
-**Dark:** Void (default), AMOLED, Aurora, Carbon, Cyberpunk, Dune, Dusk, Ember, Minimal and Mono.
+**Dark:** Void, AMOLED, Aurora, Carbon, Cyberpunk, Dune, Dusk, Ember, Minimal and Mono.
 
 **Light:** Clay and Frost.
+
+The ISO starts with Cyberpunk. An install from source starts with Void.
 
 ## Wallpapers
 

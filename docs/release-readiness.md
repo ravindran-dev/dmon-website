@@ -1,8 +1,8 @@
 # Release readiness
 
 - **Website:** ready. Checks run on every push.
-- **ISO:** 0.3.0-preview.1 (2026-12-25), built from Dmon 0dc06ab, tested in virtual machines and published on SourceForge.
-- **Video:** `/install/` shows a launch film with every step, recorded from that ISO in a virtual machine. Original music made for it, no speech; captions included.
+- **ISO:** 0.3.0-preview.2 (2026-12-25), built from Dmon 35aaea7, tested in virtual machines and published on SourceForge.
+- **Video:** `/install/` shows a launch film with every step, recorded from 0.3.0-preview.1 in a virtual machine; the installer steps are the same. Original music made for it, no speech; captions included.
 
 | Open point | Owner action |
 | --- | --- |

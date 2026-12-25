@@ -46,6 +46,11 @@ export default async function Home() {
       <Shot name="battery" alt="Battery popup with charge, power draw, health and charge cycles" frame="Battery" /></div>
     </Section>
 
+    <Section tone="y"><div className="feature-row">
+      <div><h2>Find it.<br />Click install.</h2><p>Archon Store is built in. It searches the Arch repositories and the AUR together, shows what an install will change, and then asks for your password.</p><p><Link className="more" href="/docs/archon/">How Archon works</Link></p></div>
+      <Shot name="archon" size={[1520, 855]} alt="Archon Store home page in the Void theme" frame="Archon Store" /></div>
+    </Section>
+
     <Section tone="c"><h2 className="huge">Small tools.<br />Fewer detours.</h2>
       <div className="bento">
         <article className="b1"><Shot name="focus" alt="Focus mode with a 25 minute timer" /><h3>Focus mode</h3><p>Quiet notifications, a timer and the sites you want blocked.</p></article>

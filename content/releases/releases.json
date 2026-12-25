@@ -1,8 +1,49 @@
 [
   {
-    "version": "0.3.0-preview.1",
+    "version": "0.3.0-preview.2",
     "channel": "preview",
     "status": "published",
+    "publishedAt": "2026-12-25",
+    "sourceRef": "35aaea7b1d352f5053d28a6ced45e2a573cde256",
+    "summary": "Adds Archon Store, an app store for the Arch repositories and the AUR, and theme changes that sweep across the desktop.",
+    "changes": [
+      "Archon Store is installed: search, install, update and remove apps in a window.",
+      "AUR apps build in a sandbox without any setup first.",
+      "A theme change now sweeps across the whole desktop, and starts sooner.",
+      "Match theme previews show the colours of the active theme.",
+      "A new install knows Arch's packages before its first update."
+    ],
+    "knownIssues": [
+      "Tested in virtual machines only, not on physical hardware.",
+      "Secure Boot is not supported. Turn it off first.",
+      "Signed with a development package key. The ISO itself has no detached signature.",
+      "No public Dmon package repository, so Dmon's own parts do not update through pacman.",
+      "Archon builds AUR apps without internet, so recipes that download files while they build fail. Their -bin versions usually work.",
+      "Jarvis needs LocalMind, which is installed separately. The AI usage panel is not included.",
+      "No web browser is chosen by default. Pick one under Optional software in the installer.",
+      "The Phone page needs KDE Connect, which is not installed."
+    ],
+    "artifacts": [
+      {
+        "kind": "iso",
+        "filename": "dmon-linux-2026.12.25.1-x86_64-full.iso",
+        "url": "https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.25.1-x86_64-full.iso",
+        "bytes": 4870694912,
+        "sha256": "c60f656408387e4dbb36e347ee6182dcca67f5ffd81aaae94e112afc5e2bb706",
+        "architecture": "x86_64",
+        "edition": "Full (offline install)"
+      },
+      {
+        "kind": "checksum",
+        "filename": "dmon-linux-2026.12.25.1-x86_64-full.iso.sha256",
+        "url": "https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.25.1-x86_64-full.iso.sha256"
+      }
+    ]
+  },
+  {
+    "version": "0.3.0-preview.1",
+    "channel": "preview",
+    "status": "superseded",
     "publishedAt": "2026-12-25",
     "sourceRef": "0dc06ab9e1f3d75b3b1c17edac988e95db74b1ba",
     "summary": "The current Dmon desktop in one ISO: all twelve themes, the Dmon apps and tools, and the lion throughout.",
